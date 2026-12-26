@@ -6,7 +6,7 @@ Prerequisites: Rust 1.95.0, Visual Studio Build Tools (MSVC), Zig 0.16.0 and lib
 
 ```powershell
 . .\scripts\rea-env.ps1
-cargo build --locked --release                                       # target\release\herdr-app.exe
+cargo build --locked --release                                       # target\release\herdr-app.exe (packaged as optermix-desktop.exe)
 cargo build --locked --release --manifest-path connector/Cargo.toml  # optermix-connector.exe
 pwsh -NoProfile -File packaging\windows\build-msi.ps1                # dist\OpTermix-<v>-x64.msi and .zip
 ```
@@ -22,6 +22,20 @@ cargo build --locked --release --manifest-path connector/Cargo.toml
 python3 scripts/package-linux.py --core-dir .tools/vendor-core-linux/0.1.22 \
   --core-sha256 b8a6ed378e1c8be04452aa23cf12ddec87f1479627d6b4f9ed7ab65abe8f619f --output dist/linux
 ```
+
+## Android
+
+A Gradle project in `android/` (Kotlin, Jetpack Compose); it needs an Android SDK and NDK, and Zig 0.16.0 for the terminal engine:
+
+```sh
+cd android && ./gradlew assembleDebug testDebugUnitTest lintDebug
+```
+
+Details: [ANDROID-APP.md](https://github.com/iampmpksamy/OpTermix/blob/main/docs/ANDROID-APP.md#building-it-developers)
+
+## Hub
+
+`deployment/self-host/install.sh` builds the Hub image from the checkout: [[Self-hosted Hub|Self-hosted-Hub]].
 
 ## Docs for contributors
 

@@ -1,5 +1,7 @@
 # Upgrading from Herdr REA 0.8.0 to OpTermix 0.9.0
 
+> This page is about the rename in 0.9.0. For newer versions see [Upgrading](Upgrading).
+
 0.9.0 is a **rename, not a new product**. An upgrade keeps your settings, layouts, mods, paired Hub, device keys, autostart choice, running terminals and the Hub's data. Nothing has to be paired, signed in or set up again.
 
 ## What changes
